@@ -1,0 +1,40 @@
+{
+  "name": "pathology-report-qc",
+  "version": "1.0.0",
+  "description": "病理报告AI辅助质检系统 - 对病理报告进行一致性规则校验，检测逻辑矛盾，输出HTML质检报告和CSV可疑清单",
+  "type": "module",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "pathology-qc": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli/index.js",
+    "validate": "node dist/cli/index.js validate",
+    "check": "node dist/cli/index.js check",
+    "list": "node dist/cli/index.js list",
+    "test": "node dist/cli/index.js test",
+    "clean": "rm -rf dist/"
+  },
+  "keywords": [
+    "pathology",
+    "quality-control",
+    "healthcare",
+    "hospital",
+    "medical-informatics"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "xlsx": "^0.18.5",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

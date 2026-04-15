@@ -1,0 +1,19 @@
+{
+  "mapping": {
+    "病理号": "id",
+    "患者ID": "patientId",
+    "报告日期": "reportDate",
+    "大体所见": "grossDescription",
+    "显微镜所见": "microscopicDescription",
+    "病理诊断": "diagnosisConclusion",
+    "标本类型": "specimenType",
+    "报告医师": "reportingPathologist"
+  },
+  "strict": false,
+  "_comment": {
+    "说明": "字段映射配置文件，用于将医院系统导出的 CSV/Excel 列名映射到标准字段名",
+    "strict": "严格模式：true 时，未映射的列名将导致加载报错；false 时仅警告",
+    "可用标准字段": ["id", "patientId", "reportDate", "grossDescription", "microscopicDescription", "diagnosisConclusion", "specimenType", "reportingPathologist"],
+    "示例": "如果您的 CSV 列名是「病理号」而不是「报告编号」，在此映射后系统即可正确识别"
+  }
+}

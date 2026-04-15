@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Runtime data
+data/
+logs/
+output/
+
+# Cache
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+*.tmp
+*.temp
+
+# Round metadata (not project)
+score.json
+*.tsv
+*.md
+!README.md
+
+# Misc
+*.bak
+*.swp
+coverage/

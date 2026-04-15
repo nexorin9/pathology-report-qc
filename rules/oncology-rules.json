@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "name": "肿瘤专科规则集",
+  "description": "肿瘤病理专科一致性校验规则，涵盖根治性切除切缘、淋巴结分期、TNM分期匹配等",
+  "rules": [
+    {
+      "ruleId": "R6",
+      "name": "根治性切除与切缘阳性矛盾",
+      "description": "诊断结论中同时出现「根治性切除」与「切缘阳性」，提示手术彻底性与切缘状态矛盾，需复核",
+      "type": "contradiction",
+      "severity": "critical",
+      "enabled": true,
+      "group": "oncology",
+      "condition": {
+        "type": "contradiction",
+        "contradictionPairs": [
+          { "term1": "根治性切除", "term2": "切缘阳性", "field": "diagnosisConclusion" }
+        ],
+        "targetFields": ["diagnosisConclusion"]
+      }
+    },
+    {
+      "ruleId": "R7",
+      "name": "淋巴结清扫数目与N分期矛盾",
+      "description": "淋巴结清扫数目与病理N分期不匹配：如报告「淋巴结未见转移(0/13)」应为N0，若诊断为N1/N2则存在矛盾",
+      "type": "contradiction",
+      "severity": "critical",
+      "enabled": true,
+      "group": "oncology",
+      "condition": {
+        "type": "contradiction",
+        "nStagingTerms": {
+          "N0": ["0/"],
+          "N1": ["1-2/", "3/"],
+          "N2": ["4-9/"],
+          "N3": ["10/", "11/", "12/", "13/", "14/", "15/"]
+        },
+        "targetFields": ["diagnosisConclusion"]
+      }
+    },
+    {
+      "ruleId": "R8",
+      "name": "脉管癌栓与分期矛盾",
+      "description": "诊断中同时出现「脉管内癌栓」与「早期癌」描述（如pT1a），提示分期可能偏低",
+      "type": "contradiction",
+      "severity": "warning",
+      "enabled": true,
+      "group": "oncology",
+      "condition": {
+        "type": "contradiction",
+        "contradictionPairs": [
+          { "term1": "脉管内癌栓", "term2": "pT1", "field": "diagnosisConclusion" },
+          { "term1": "脉管癌栓", "term2": "pT1a", "field": "diagnosisConclusion" },
+          { "term1": "脉管内癌栓", "term2": "早期癌", "field": "diagnosisConclusion" }
+        ],
+        "targetFields": ["diagnosisConclusion"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<!--
+  病理报告质检 HTML 模板
+
+  注意：本项目的 HTML 报告由 src/reports/html-reporter.ts 动态生成。
+  此模板文件作为参考结构文档，实际渲染时由 TypeScript 代码生成完整 HTML。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>病理报告质检报告</title>
+</head>
+<body>
+  <!-- 报告头部 -->
+  <header class="report-header">
+    <h1>🩺 病理报告质检报告</h1>
+  </header>
+
+  <!-- 统计概览卡片 -->
+  <section class="stats-grid">
+    <!-- 动态填充：总报告数 / 可疑数 / 关键矛盾数 / 通过率 -->
+  </section>
+
+  <!-- 图表区域 -->
+  <section class="charts-section">
+    <!-- SVG 柱状图：规则分布 -->
+    <!-- SVG 饼图：严重度分布 -->
+  </section>
+
+  <!-- 矛盾明细表格 -->
+  <section class="table-card">
+    <table id="violations-table">
+      <thead>
+        <tr>
+          <th>报告ID</th>
+          <th>患者ID</th>
+          <th>规则名称</th>
+          <th>严重度</th>
+          <th>详情</th>
+          <th>可疑字段</th>
+          <th>报告日期</th>
+        </tr>
+      </thead>
+      <tbody id="violations-body">
+        <!-- 动态填充 -->
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>

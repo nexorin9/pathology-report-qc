@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "name": "自定义测试规则集",
+  "description": "用于测试规则自定义配置功能",
+  "rules": [
+    {
+      "ruleId": "R6",
+      "name": "自定义规则：阑尾区域矛盾",
+      "description": "这是一个自定义测试规则",
+      "type": "excludes",
+      "severity": "warning",
+      "enabled": true,
+      "group": "custom",
+      "condition": {
+        "type": "excludes",
+        "excludeTerms": ["阑尾"],
+        "targetFields": ["grossDescription"]
+      }
+    },
+    {
+      "ruleId": "R1",
+      "name": "覆盖内置R1规则（测试覆盖功能）",
+      "description": "这是一个覆盖内置R1的自定义规则",
+      "type": "excludes",
+      "severity": "info",
+      "enabled": true,
+      "group": "custom",
+      "condition": {
+        "type": "excludes",
+        "excludeTerms": ["肝"],
+        "targetFields": ["grossDescription"]
+      }
+    }
+  ]
+}

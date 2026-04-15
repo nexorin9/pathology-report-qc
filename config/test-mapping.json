@@ -1,0 +1,13 @@
+{
+  "mapping": {
+    "病理号": "id",
+    "患者ID": "patientId",
+    "取材日期": "reportDate",
+    "大体所见": "grossDescription",
+    "显微镜所见": "microscopicDescription",
+    "病理诊断": "diagnosisConclusion",
+    "标本类型": "specimenType",
+    "报告医生": "reportingPathologist"
+  },
+  "strict": false
+}
